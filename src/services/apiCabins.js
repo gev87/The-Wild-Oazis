@@ -51,6 +51,9 @@ export async function createEditCabin(newCabin, id) {
     .upload(imageName, newCabin.image);
 
   //2. Upload image
+
+  if (hasImagePath) return data;
+
   if (storageError) {
     await supabase.from("cabins").delete().eq("id", data.id);
     console.error(storageError);
